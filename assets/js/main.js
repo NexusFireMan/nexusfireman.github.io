@@ -105,15 +105,48 @@ const renderCards = (target, items, config) => {
   target.replaceChildren(fragment);
 };
 
+const renderToolingStrip = (target, repos) => {
+  if (!target) return;
+
+  const seen = new Set();
+  const values = repos.flatMap((repo) => [
+    repo.category,
+    repo.language,
+    ...(repo.stack || [])
+  ]).filter(Boolean).filter((value) => {
+    const key = value.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 14);
+
+  const fragment = document.createDocumentFragment();
+  values.forEach((value) => {
+    const item = document.createElement("span");
+    item.className = "tooling-item";
+    item.textContent = value;
+    fragment.appendChild(item);
+  });
+
+  target.replaceChildren(fragment);
+};
+
 const typeTerminal = async (profile) => {
   if (!terminalOutput) return;
 
   const lines = [
+    "[+] Loading writeups...",
+    "[+] Parsing repositories...",
+    "[+] Syncing offensive tooling...",
+    "[+] Ready",
+    "",
+    "$ cat profile.json",
     "{",
     `  "brand": "${profile.brand || "NexusFireMan"}",`,
     `  "name": "${profile.person_name || "Javier Duran Garcia"}",`,
-    `  "focus": ["${(profile.focus_areas || ["Offensive Security", "Automation", "Linux"]).slice(0, 3).join('", "')}"],`,
-    '  "status": "shipping offensive security work"',
+    `  "focus": ["${(profile.focus_areas || ["Offensive Security", "Pentesting", "Writeups", "Automation"]).slice(0, 4).join('", "')}"],`,
+    '  "stack": ["Linux", "Python", "Bash", "Docker"],',
+    '  "status": "building offensive tooling"',
     "}"
   ];
 
@@ -225,14 +258,7 @@ const loadData = async () => {
     badges: (item) => [item.cve, item.severity, ...(item.tags || []).slice(0, 1)]
   });
 
-  renderCards(repoList, repos, {
-    variant: "feature-card-project",
-    ctaLabel: "Ver repositorio",
-    href: (item) => item.github_url || item.url || "#",
-    external: true,
-    eyebrow: (item) => item.category || "Project",
-    badges: (item) => [item.language, ...(item.stack || []).slice(0, 2)]
-  });
+  renderToolingStrip(repoList, repos);
 };
 
 loadData().catch((error) => {
