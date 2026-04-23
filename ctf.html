@@ -4,14 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
-  <meta name="description" content="Listado de CTFs resueltos por NexusFireMan." />
-  <title>CTFs | NexusFireMan</title>
+  <title>CTF Writeups | NexusFireMan | Offensive Security Labs</title>
+  <meta name="description" content="Listado de CTF writeups y laboratorios resueltos por NexusFireMan. Offensive security, Linux, web exploitation y metodologia de pentesting." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://nexusfireman.github.io/ctf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CTF Writeups | NexusFireMan" />
+  <meta property="og:description" content="Archivo tecnico de writeups, laboratorios y metodologia ofensiva documentada." />
+  <meta property="og:url" content="https://nexusfireman.github.io/ctf.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CTF Writeups | NexusFireMan" />
+  <meta name="twitter:description" content="Writeups tecnicos, enumeracion, explotacion y privesc documentado de forma profesional." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body data-page="ctf">
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -22,10 +31,10 @@
         <p class="brand-subtitle">CTF Archive</p>
       </div>
     </div>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul class="menu">
         <li><a href="index.html">Home</a></li>
-        <li><a href="ctf.html">CTFs</a></li>
+        <li><a href="ctf.html" aria-current="page">CTFs</a></li>
         <li><a href="exploits.html">Exploits</a></li>
         <li><a href="https://nexusfireman.github.io/portfolio/" target="_blank" rel="noreferrer">Portfolio</a></li>
       </ul>
@@ -33,25 +42,44 @@
   </header>
 
   <main>
+    <section class="page-hero">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span aria-current="page">CTF Writeups</span>
+      </nav>
+      <p class="hero-kicker">Offensive labs</p>
+      <h1>Laboratorios Resueltos</h1>
+      <p class="page-lead">
+        Writeups y laboratorios con foco en metodologia, enumeracion, explotacion y privilege escalation documentados de forma clara.
+      </p>
+    </section>
+
     <section class="content-section">
-      <div class="section-head">
-        <h1>Laboratorios Resueltos</h1>
-        <p>Haz clic en una máquina para abrir su página de detalle.</p>
+      <div class="filter-shell">
+        <div class="filters">
+          <label for="platform-filter">Plataforma</label>
+          <select id="platform-filter">
+            <option value="all">Todas</option>
+          </select>
+        </div>
       </div>
 
-      <div class="filters">
-        <label for="platform-filter">Plataforma</label>
-        <select id="platform-filter">
-          <option value="all">Todas</option>
-        </select>
-      </div>
-
-      <div id="ctf-page-list" class="cards"></div>
+      <div id="ctf-page-list" class="cards listing-grid"></div>
     </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> NexusFireMan - CTF Archive.</p>
+  <footer class="site-footer">
+    <div>
+      <p class="footer-brand">NexusFireMan / CTF Archive</p>
+      <p class="footer-copy">Writeups tecnicos orientados a offensive security y recruiters tecnicos.</p>
+    </div>
+    <div class="footer-links">
+      <a class="inline-link" href="https://github.com/NexusFireMan" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="inline-link" href="https://www.linkedin.com/in/javierdurangarcia" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="inline-link" href="mailto:nexusfireman@proton.me">Contacto</a>
+    </div>
+    <p class="footer-meta">© <span id="year"></span> NexusFireMan</p>
   </footer>
 
   <script src="assets/js/ctf.js" type="module"></script>

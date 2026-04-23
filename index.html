@@ -4,14 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
-  <meta name="description" content="NexusFireMan - Pentester, CTF Player y Researcher." />
-  <title>NexusFireMan | Offensive Security</title>
+  <title>NexusFireMan | Javier Duran Garcia | Offensive Security Portfolio</title>
+  <meta name="description" content="Portfolio tecnico de Javier Duran Garcia, alias NexusFireMan. Pentesting, offensive security, writeups, exploit research y tooling para recruiters y equipos tecnicos." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://nexusfireman.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NexusFireMan | Offensive Security Portfolio" />
+  <meta property="og:description" content="Writeups, tooling, exploit research y proyectos de offensive security de Javier Duran Garcia." />
+  <meta property="og:url" content="https://nexusfireman.github.io/" />
+  <meta property="og:site_name" content="NexusFireMan" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NexusFireMan | Offensive Security Portfolio" />
+  <meta name="twitter:description" content="Pentesting, writeups, exploits y tooling tecnico con enfoque recruiter-friendly y tecnico." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body data-page="home">
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -19,77 +29,134 @@
       <span class="brand-mark">[NFM]</span>
       <div>
         <p class="brand-title">NexusFireMan</p>
-        <p class="brand-subtitle">Pentester / CTF / Exploit Dev</p>
+        <p class="brand-subtitle">Offensive Security / Pentesting / Tooling</p>
       </div>
     </div>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul class="menu">
-        <li><a href="#home">Home</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="ctf.html">CTFs</a></li>
         <li><a href="exploits.html">Exploits</a></li>
         <li><a href="https://nexusfireman.github.io/portfolio/" target="_blank" rel="noreferrer">Portfolio</a></li>
-        <li><a href="#repos">Repos</a></li>
+        <li><a href="#featured-projects">Proyectos</a></li>
         <li><a href="#contact">Contacto</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <div>
+    <section id="home" class="hero hero-home">
+      <div class="hero-copy">
         <p class="status-line">root@nexusfireman:~$ whoami</p>
-        <h1>Offensive Security Portfolio</h1>
-        <p class="hero-text">
-          Writeups, análisis técnico, explotación de vulnerabilidades y repositorios orientados a ciberseguridad ofensiva.
+        <p class="hero-kicker">Technical brand</p>
+        <h1>NexusFireMan</h1>
+        <p id="hero-name" class="hero-person">Javier Duran Garcia</p>
+        <p id="hero-role" class="hero-role">Offensive Security Specialist, Pentester and Technical Researcher</p>
+        <p id="hero-summary" class="hero-text">
+          Pentesting, tooling y writeups tecnicos con foco en web, Linux, automatizacion y seguridad ofensiva aplicada.
         </p>
-        <a class="btn" href="ctf.html">Ver Todos Los CTFs</a>
+        <p id="hero-status" class="hero-status">
+          Open to offensive security, pentesting and security engineering opportunities.
+        </p>
+        <div id="hero-actions" class="cta-row">
+          <a class="btn btn-primary" href="ctf.html">Ver Writeups</a>
+          <a class="btn btn-secondary" href="#featured-projects">Ver Proyectos</a>
+          <a class="btn btn-ghost" href="https://nexusfireman.github.io/portfolio/" target="_blank" rel="noreferrer">Ver Portfolio</a>
+        </div>
+        <div id="hero-metrics" class="metrics-grid" aria-label="Resumen rapido"></div>
       </div>
-      <div class="terminal-card">
-        <p><span class="prompt">$</span> cat profile.json</p>
-        <pre id="terminal-output" class="terminal-output" aria-live="polite"></pre>
-        <span class="terminal-cursor" aria-hidden="true"></span>
+
+      <div class="hero-side">
+        <div class="terminal-card terminal-card-large">
+          <p><span class="prompt">$</span> cat profile.json</p>
+          <pre id="terminal-output" class="terminal-output" aria-live="polite"></pre>
+          <span class="terminal-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="hero-panel">
+          <p class="panel-label">Positioning</p>
+          <p class="panel-text">
+            Offensive security portfolio built to surface writeups, technical research and practical tooling without forcing deep navigation.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="ctf" class="content-section">
-      <div class="section-head section-head-with-action">
-        <div>
-          <h2>CTF Writeups</h2>
-          <p>Vista previa de laboratorios resueltos.</p>
-        </div>
-        <a class="inline-link" href="ctf.html">Abrir listado completo</a>
+    <section class="content-section about-slab">
+      <div class="section-head">
+        <h2>About / Focus Areas</h2>
+        <p>Identidad tecnica y foco profesional.</p>
       </div>
-      <div id="ctf-list" class="cards"></div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p id="about-blurb" class="about-copy">
+            Javier Duran Garcia desarrolla trabajo ofensivo orientado a evidencia: writeups, tooling, research y automatizacion pensados para recruiters tecnicos y equipos de seguridad.
+          </p>
+        </div>
+        <ul id="focus-area-list" class="focus-list" aria-label="Areas principales"></ul>
+      </div>
     </section>
 
-    <section id="exploits" class="content-section">
+    <section id="featured-writeups-section" class="content-section">
       <div class="section-head section-head-with-action">
         <div>
-          <h2>Exploits</h2>
-          <p>Vista previa de investigaciones y pruebas de concepto.</p>
+          <h2>Featured Writeups</h2>
+          <p>Una seleccion rapida de laboratorios y writeups con mas valor tecnico.</p>
         </div>
-        <a class="inline-link" href="exploits.html">Abrir listado completo</a>
+        <a class="inline-link" href="ctf.html">Ver todos los CTFs</a>
       </div>
-      <div id="exploit-list" class="cards"></div>
+      <div id="featured-writeups" class="cards feature-grid"></div>
+    </section>
+
+    <section id="featured-projects" class="content-section">
+      <div class="section-head section-head-with-action">
+        <div>
+          <h2>Featured Projects</h2>
+          <p>Herramientas y proyectos que muestran trabajo real mas alla del writeup.</p>
+        </div>
+        <a class="inline-link" href="#repos">Ir a repositorios</a>
+      </div>
+      <div id="featured-projects-grid" class="cards feature-grid"></div>
+    </section>
+
+    <section id="featured-research-section" class="content-section">
+      <div class="section-head section-head-with-action">
+        <div>
+          <h2>Featured Research / Exploits</h2>
+          <p>PoCs, laboratorios reproducibles e investigacion aplicada.</p>
+        </div>
+        <a class="inline-link" href="exploits.html">Ver research completo</a>
+      </div>
+      <div id="featured-research" class="cards feature-grid feature-grid-tight"></div>
     </section>
 
     <section id="repos" class="content-section">
       <div class="section-head">
-        <h2>Repositorios</h2>
-        <p>Herramientas y proyectos técnicos.</p>
+        <h2>Repositories Snapshot</h2>
+        <p>Tooling y repositorios clave para offensive security, automatizacion y marca tecnica.</p>
       </div>
       <div id="repo-list" class="cards"></div>
     </section>
 
-    <section id="contact" class="content-section contact">
-      <h2>Contacto</h2>
-      <p>GitHub: <a href="https://github.com/NexusFireMan" target="_blank" rel="noreferrer">@NexusFireMan</a></p>
-      <p>Email: <a href="mailto:nexusfireman@proton.me">nexusfireman@proton.me</a></p>
+    <section id="contact" class="content-section contact-shell">
+      <div class="section-head">
+        <h2>Contacto</h2>
+        <p>Canales directos para recruiters, hiring managers y equipos tecnicos.</p>
+      </div>
+      <div class="contact-card">
+        <p>Email: <a href="mailto:nexusfireman@proton.me">nexusfireman@proton.me</a></p>
+        <p>GitHub: <a href="https://github.com/NexusFireMan" target="_blank" rel="noreferrer">@NexusFireMan</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/javierdurangarcia" target="_blank" rel="noreferrer">linkedin.com/in/javierdurangarcia</a></p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> NexusFireMan - Built for Offensive Security.</p>
+  <footer class="site-footer">
+    <div>
+      <p class="footer-brand">NexusFireMan / Javier Duran Garcia</p>
+      <p class="footer-copy">Static offensive security portfolio built for GitHub Pages.</p>
+    </div>
+    <div id="footer-links" class="footer-links"></div>
+    <p class="footer-meta">© <span id="year"></span> NexusFireMan</p>
   </footer>
 
   <script src="assets/js/main.js" type="module"></script>

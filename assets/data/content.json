@@ -1,104 +1,280 @@
 {
+  "site": {
+    "brand": "NexusFireMan",
+    "person_name": "Javier Duran Garcia",
+    "hero_role": "Offensive Security Specialist, Pentester and Technical Researcher",
+    "hero_summary": "Pentesting, tooling y writeups tecnicos con foco en web, Linux, automatizacion y seguridad ofensiva aplicada a entornos reales.",
+    "hero_status": "Open to offensive security, pentesting and security engineering opportunities.",
+    "location": "Spain",
+    "availability": "Remote / Hybrid",
+    "email": "nexusfireman@proton.me",
+    "github_url": "https://github.com/NexusFireMan",
+    "portfolio_url": "https://nexusfireman.github.io/portfolio/",
+    "linkedin_url": "https://www.linkedin.com/in/javierdurangarcia",
+    "focus_areas": [
+      "Offensive Security",
+      "Pentesting",
+      "Writeups",
+      "Exploit Analysis",
+      "Linux",
+      "Automation",
+      "Web Security",
+      "Tooling"
+    ],
+    "hero_metrics": [
+      {
+        "label": "CTF Writeups",
+        "value": "10+"
+      },
+      {
+        "label": "Security Projects",
+        "value": "4"
+      },
+      {
+        "label": "IT Experience",
+        "value": "15+ years"
+      }
+    ]
+  },
   "ctf": [
     {
-      "id": "htb-lame",
-      "title": "Hack The Box - Lame",
-      "platform": "HTB",
-      "difficulty": "Easy",
-      "year": 2025,
-      "description": "Enumeracion SMB y explotacion de servicio vulnerable para escalada local.",
-      "url": "https://github.com/NexusFireMan",
-      "tag": "Writeup",
-      "sections": [
-        {
-          "title": "Recon",
-          "text": "Escaneo de puertos con Nmap, deteccion de servicios Samba y versionado para identificar vectores iniciales."
-        },
-        {
-          "title": "Explotacion",
-          "text": "Uso de vulnerabilidad en SMB para obtener shell inicial y validar contexto de usuario comprometido."
-        },
-        {
-          "title": "Post-Explotacion",
-          "text": "Enumeracion local, abuso de permisos y escalada a root para cierre completo de la maquina."
-        }
-      ]
+      "id": "The Hackers Labs/Mermelada.md",
+      "path": "The Hackers Labs/Mermelada.md",
+      "title": "Mermelada",
+      "platform": "The Hackers Labs",
+      "difficulty": "Principiante",
+      "date": "2026-03-05",
+      "year": "2026",
+      "status": "En Curso",
+      "featured": true,
+      "summary": "Enumeracion web y abuso de credenciales para progresar desde WordPress hasta privilegios elevados en Linux.",
+      "description": "Writeup ofensivo centrado en discovery, webshell hunting, brute force y privilege escalation via sudo find.",
+      "tags": [
+        "WordPress",
+        "Webshell",
+        "Linux",
+        "Privilege Escalation"
+      ],
+      "techniques": [
+        "Directory Enumeration",
+        "Credential Reuse",
+        "Database Enumeration",
+        "Privilege Escalation"
+      ],
+      "github_url": "https://github.com/NexusFireMan/CTF/blob/main/The%20Hackers%20Labs/Mermelada.md",
+      "tag": "Featured"
     },
     {
-      "id": "thm-anonymous",
-      "title": "TryHackMe - Anonymous",
-      "platform": "THM",
-      "difficulty": "Easy",
-      "year": 2025,
-      "description": "Recon inicial, abuso de FTP y post-explotacion en Linux.",
-      "url": "https://github.com/NexusFireMan",
-      "tag": "Linux",
-      "sections": [
-        {
-          "title": "Enumeracion",
-          "text": "Mapeo de superficie de ataque y descubrimiento de recursos anonimos expuestos por FTP."
-        },
-        {
-          "title": "Acceso Inicial",
-          "text": "Aprovechamiento de configuraciones inseguras para colocar payload y conseguir shell remota."
-        },
-        {
-          "title": "Escalada",
-          "text": "Revision de tareas programadas y permisos para elevar privilegios y capturar flags."
-        }
-      ]
+      "id": "The Hackers Labs/Castor.md",
+      "path": "The Hackers Labs/Castor.md",
+      "title": "Castor",
+      "platform": "The Hackers Labs",
+      "difficulty": "Principiante",
+      "date": "2026-03-04",
+      "year": "2026",
+      "featured": true,
+      "summary": "Cadena de explotacion Linux con foco en enumeracion, abuso de servicios y movimiento local hasta root.",
+      "description": "Writeup tecnico para mostrar metodologia, recon, explotacion y privesc en un laboratorio guiado por evidencia.",
+      "tags": [
+        "Linux",
+        "Enumeration",
+        "Privilege Escalation"
+      ],
+      "techniques": [
+        "Service Enumeration",
+        "Credential Discovery",
+        "Sudo Abuse"
+      ],
+      "github_url": "https://github.com/NexusFireMan/CTF/blob/main/The%20Hackers%20Labs/Castor.md",
+      "tag": "Featured"
+    },
+    {
+      "id": "Bug Bounty Labs/Dog_Show.md",
+      "path": "Bug Bounty Labs/Dog_Show.md",
+      "title": "Dog Show",
+      "platform": "Bug Bounty Labs",
+      "difficulty": "Facil",
+      "date": "2026-02-23",
+      "year": "2026",
+      "featured": true,
+      "summary": "Laboratorio web con XSS y pivoting entre superficies para demostrar explotacion orientada a bug bounty.",
+      "description": "Analisis tecnico del vector inicial XSS y de la expansion del ataque sobre varios puntos de entrada web.",
+      "tags": [
+        "XSS",
+        "Bug Bounty",
+        "Web Security"
+      ],
+      "techniques": [
+        "Directory Enumeration",
+        "XSS Validation",
+        "Source Code Review"
+      ],
+      "github_url": "https://github.com/NexusFireMan/CTF/blob/main/Bug%20Bounty%20Labs/Dog_Show.md",
+      "tag": "Web"
+    },
+    {
+      "id": "Dockerlabs/Asucar.md",
+      "path": "Dockerlabs/Asucar.md",
+      "title": "Asucar",
+      "platform": "DockerLabs",
+      "difficulty": "Medio",
+      "date": "2026-02-12",
+      "year": "2026",
+      "summary": "Laboratorio Linux con enfoque en enumeracion, validacion de superficie de ataque y escalada local.",
+      "description": "Writeup real de DockerLabs con foco en metodologia ofensiva reproducible y evidencias claras.",
+      "tags": [
+        "DockerLabs",
+        "Linux"
+      ],
+      "techniques": [
+        "Network Enumeration",
+        "Privilege Escalation"
+      ],
+      "github_url": "https://github.com/NexusFireMan/CTF/blob/main/Dockerlabs/Asucar.md",
+      "tag": "Linux"
     }
   ],
   "exploits": [
     {
-      "title": "WordPress Plugin RCE PoC",
-      "target": "WordPress",
+      "id": "CVE-2021-24453/README.md",
+      "path": "CVE-2021-24453/README.md",
+      "title": "CVE-2021-24453",
+      "category": "WordPress",
+      "target": "WordPress Plugin",
       "severity": "High",
-      "description": "Proof of concept para ejecucion remota en plugin vulnerable (entorno de laboratorio).",
-      "url": "https://github.com/NexusFireMan",
-      "tag": "PoC"
+      "cve": "CVE-2021-24453",
+      "date": "",
+      "featured": true,
+      "summary": "PoC y laboratorio reproducible para una vulnerabilidad en ecosistema WordPress con flujo vulnerable/patched.",
+      "description": "Investigacion con PoC, entorno vulnerable, entorno parcheado y validaciones para documentar el impacto tecnico.",
+      "tags": [
+        "CVE",
+        "WordPress",
+        "PoC"
+      ],
+      "stack": [
+        "PHP",
+        "Docker",
+        "Python"
+      ],
+      "github_url": "https://github.com/NexusFireMan/Exploits/blob/main/CVE-2021-24453/README.md",
+      "tag": "Featured"
     },
     {
-      "title": "Buffer Overflow Demo",
-      "target": "Binary",
+      "id": "Basic-Auth-Lab/README.md",
+      "path": "Basic-Auth-Lab/README.md",
+      "title": "Basic Auth Lab",
+      "category": "Web Lab",
+      "target": "HTTP Basic Auth",
       "severity": "Medium",
-      "description": "Explotacion controlada de overflow para formacion y practica en entorno local.",
-      "url": "https://github.com/NexusFireMan",
-      "tag": "BoF"
+      "featured": true,
+      "summary": "Laboratorio para practicar auditoria de autenticacion basica HTTP y automatizacion de pruebas.",
+      "description": "Proyecto orientado a entrenamiento tecnico, validacion de credenciales y scripting defensivo/ofensivo.",
+      "tags": [
+        "HTTP",
+        "Auth",
+        "Lab"
+      ],
+      "stack": [
+        "Python",
+        "Docker",
+        "Flask"
+      ],
+      "github_url": "https://github.com/NexusFireMan/Exploits/blob/main/Basic-Auth-Lab/README.md",
+      "tag": "Lab"
+    },
+    {
+      "id": "CVE-2015-8351/README.md",
+      "path": "CVE-2015-8351/README.md",
+      "title": "CVE-2015-8351",
+      "category": "Legacy CVE",
+      "target": "Public Vulnerability",
+      "severity": "Medium",
+      "featured": false,
+      "summary": "PoC para estudiar un CVE legacy y documentar reproduccion, impacto y condiciones de explotacion.",
+      "description": "Repositorio centrado en investigacion aplicada y repetibilidad tecnica del exploit.",
+      "tags": [
+        "PoC",
+        "CVE",
+        "Python"
+      ],
+      "stack": [
+        "Python"
+      ],
+      "github_url": "https://github.com/NexusFireMan/Exploits/blob/main/CVE-2015-8351/README.md",
+      "tag": "PoC"
     }
   ],
   "repos": [
     {
       "title": "gomap",
-      "language": "Go",
       "category": "Pentest Tooling",
-      "description": "Escaner de puertos rapido y sigiloso en Go, muy util para fases de reconocimiento en pentesting.",
+      "summary": "Fast and stealthy port scanner built in Go for recon and service discovery.",
+      "description": "Herramienta util para reconocimiento rapido durante pentests, pensada para velocidad, claridad y uso operativo.",
+      "featured": true,
+      "status": "Active",
+      "language": "Go",
+      "stack": [
+        "Go",
+        "Networking",
+        "Recon"
+      ],
+      "github_url": "https://github.com/NexusFireMan/gomap",
       "url": "https://github.com/NexusFireMan/gomap",
       "tag": "Featured"
     },
     {
       "title": "pentest-workflow-scripts",
-      "language": "Shell",
       "category": "Pentest Automation",
-      "description": "Coleccion de scripts Bash para automatizar y mejorar el flujo de trabajo de pentesting en Linux.",
+      "summary": "Coleccion de scripts para acelerar tareas repetitivas en entornos Linux durante evaluaciones tecnicas.",
+      "description": "Automatizacion pragmatica para reducir friccion en el flujo de trabajo de pentesting y operativa diaria.",
+      "featured": true,
+      "status": "Active",
+      "language": "Shell",
+      "stack": [
+        "Bash",
+        "Automation",
+        "Linux"
+      ],
+      "github_url": "https://github.com/NexusFireMan/pentest-workflow-scripts",
       "url": "https://github.com/NexusFireMan/pentest-workflow-scripts",
       "tag": "Automation"
     },
     {
-      "title": "portfolio",
+      "title": "nexusfireman.github.io",
+      "category": "Technical Brand",
+      "summary": "Sitio tecnico orientado a CTFs, research, exploit analysis y portfolio ofensivo.",
+      "description": "Web estatica pensada para recruiters tecnicos y profesionales de seguridad ofensiva.",
+      "featured": true,
+      "status": "Active",
       "language": "HTML/CSS/JS",
-      "category": "Personal Site",
-      "description": "Portfolio principal del perfil profesional.",
-      "url": "https://github.com/NexusFireMan/portfolio",
-      "tag": "Main"
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github_url": "https://github.com/NexusFireMan/nexusfireman.github.io",
+      "demo_url": "https://nexusfireman.github.io/",
+      "url": "https://github.com/NexusFireMan/nexusfireman.github.io",
+      "tag": "Portfolio"
     },
     {
-      "title": "nexusfireman.github.io",
+      "title": "portfolio",
+      "category": "Professional Portfolio",
+      "summary": "Portfolio principal centrado en perfil profesional, experiencia y posicionamiento para recruiters.",
+      "description": "Complemento de la marca tecnica NexusFireMan con enfoque en trayectoria, CV y posicionamiento profesional.",
+      "featured": false,
+      "status": "Active",
       "language": "HTML/CSS/JS",
-      "category": "OffSec Site",
-      "description": "Sitio orientado a CTF, exploit-dev y seguridad ofensiva.",
-      "url": "https://github.com/NexusFireMan/nexusfireman.github.io",
-      "tag": "WIP"
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github_url": "https://github.com/NexusFireMan/portfolio",
+      "demo_url": "https://nexusfireman.github.io/portfolio/",
+      "url": "https://github.com/NexusFireMan/portfolio",
+      "tag": "Main"
     }
   ]
 }

@@ -6,33 +6,40 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const ctfList = document.getElementById("ctf-page-list");
 const platformFilter = document.getElementById("platform-filter");
 
+const createBadge = (text) => {
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = text;
+  return badge;
+};
+
 const createCtfCard = (item) => {
   const article = document.createElement("article");
-  article.className = "card";
+  article.className = "card listing-card";
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "card-eyebrow";
+  eyebrow.textContent = item.platform ?? "CTF";
 
   const titleEl = document.createElement("h3");
   titleEl.textContent = item.title ?? "Sin titulo";
 
-  const metaEl = document.createElement("p");
-  metaEl.className = "meta";
-  metaEl.textContent = `${item.platform} · ${item.difficulty ?? "N/A"} · ${item.year ?? "N/A"}`;
+  const badgeRow = document.createElement("div");
+  badgeRow.className = "badge-row";
+  [item.platform, item.difficulty, item.year, ...(item.tags || []).slice(0, 1)].filter(Boolean).forEach((value) => {
+    badgeRow.appendChild(createBadge(value));
+  });
 
   const descEl = document.createElement("p");
-  descEl.textContent = item.description ?? "";
+  descEl.className = "card-summary";
+  descEl.textContent = item.summary || item.description || "";
 
   const linkEl = document.createElement("a");
   linkEl.href = `ctf-detail.html?id=${item.id}`;
+  linkEl.className = "text-link";
   linkEl.textContent = "Ver detalle";
 
-  article.append(titleEl, metaEl, descEl, linkEl);
-
-  if (item.tag) {
-    const tagEl = document.createElement("div");
-    tagEl.className = "tag";
-    tagEl.textContent = item.tag;
-    article.appendChild(tagEl);
-  }
-
+  article.append(eyebrow, titleEl, badgeRow, descEl, linkEl);
   return article;
 };
 

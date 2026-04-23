@@ -8,10 +8,22 @@ const detailEl = document.getElementById("ctf-detail");
 const params = new URLSearchParams(window.location.search);
 const ctfId = params.get("id");
 
+const updateHead = (title, description) => {
+  document.title = title;
+
+  const descriptionEl = document.querySelector('meta[name="description"]');
+  if (descriptionEl) descriptionEl.setAttribute("content", description);
+
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute("href", window.location.href);
+};
+
 const renderMissing = (message) => {
   detailEl.innerHTML = `
-    <h1>Writeup no encontrado</h1>
-    <p class="meta">${escapeHtml(message)}</p>
+    <div class="empty-state">
+      <h2>Writeup no encontrado</h2>
+      <p class="meta">${escapeHtml(message)}</p>
+    </div>
   `;
 };
 
@@ -36,29 +48,32 @@ const fallbackLocalDetail = async (id) => {
     title: item.title || "Writeup",
     platform: item.platform || "Unknown",
     html,
-    githubUrl: item.url || "",
-    status: "",
-    os: "",
+    githubUrl: item.github_url || item.url || "",
+    status: item.status || "",
+    os: item.os || "",
     difficulty: item.difficulty || "",
-    vector: "",
-    datetime: item.year ? String(item.year) : ""
+    vector: item.vector || "",
+    datetime: item.date || item.year || "",
+    summary: item.summary || item.description || "",
+    tags: item.tags || [],
+    techniques: item.techniques || []
   };
 };
 
-const buildMetaPills = (writeup) => {
-  const pills = [
-    ["Estado", writeup.status],
-    ["SO", writeup.os],
-    ["Dificultad", writeup.difficulty],
-    ["Vector", writeup.vector],
-    ["Fecha", writeup.datetime]
-  ].filter(([, value]) => value);
+const buildBadges = (values) => `
+  <div class="meta-pills">
+    ${values.filter(([, value]) => value).map(([label, value]) => `<span class="pill"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</span>`).join("")}
+  </div>
+`;
 
-  if (!pills.length) return "";
-
+const buildTagGroup = (title, items) => {
+  if (!items?.length) return "";
   return `
-    <div class="meta-pills">
-      ${pills.map(([label, value]) => `<span class="pill"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</span>`).join("")}
+    <div class="detail-group">
+      <p class="detail-group-title">${escapeHtml(title)}</p>
+      <div class="badge-row">
+        ${items.map((item) => `<span class="badge">${escapeHtml(item)}</span>`).join("")}
+      </div>
     </div>
   `;
 };
@@ -79,15 +94,30 @@ if (!ctfId) {
 
     detailEl.innerHTML = `
       <header class="writeup-header">
+        <p class="card-eyebrow">${escapeHtml(writeup.platform)}</p>
         <h1>${escapeHtml(writeup.title)}</h1>
-        <p class="meta">${escapeHtml(writeup.platform)}</p>
-        ${buildMetaPills(writeup)}
+        <p class="card-summary">${escapeHtml(writeup.summary || "Writeup tecnico orientado a metodologia ofensiva y evidencia reproducible.")}</p>
+        ${buildBadges([
+          ["Estado", writeup.status],
+          ["SO", writeup.os],
+          ["Dificultad", writeup.difficulty],
+          ["Vector", writeup.vector],
+          ["Fecha", writeup.datetime]
+        ])}
+        <div class="detail-actions">
+          <a class="btn btn-secondary" href="ctf.html">Volver al listado</a>
+          ${safeUrl ? `<a class="btn btn-ghost" href="${safeUrl}" target="_blank" rel="noreferrer">Ver en GitHub</a>` : ""}
+        </div>
+        ${buildTagGroup("Tags", writeup.tags || [])}
+        ${buildTagGroup("Tecnicas", writeup.techniques || [])}
       </header>
       <div class="markdown-content">${writeup.html}</div>
-      ${safeUrl ? `<p><a href="${safeUrl}" target="_blank" rel="noreferrer">Ver archivo original en GitHub</a></p>` : ""}
     `;
 
-    document.title = `${writeup.title} | CTF | NexusFireMan`;
+    updateHead(
+      `${writeup.title} | CTF | NexusFireMan`,
+      `${writeup.title} - ${writeup.platform}. Writeup tecnico de offensive security con metodologia, metadata y contenido estructurado.`
+    );
   } catch (error) {
     renderMissing(`No se pudo cargar el writeup (${error.message}).`);
   }

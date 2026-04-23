@@ -4,14 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
-  <meta name="description" content="Detalle de writeup CTF de NexusFireMan." />
-  <title>CTF Detail | NexusFireMan</title>
+  <title>CTF Writeup | NexusFireMan</title>
+  <meta name="description" content="Detalle de writeup CTF de NexusFireMan con metodologia, metadata tecnica y contenido orientado a offensive security." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://nexusfireman.github.io/ctf-detail.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CTF Writeup | NexusFireMan" />
+  <meta property="og:description" content="Detalle tecnico de laboratorios, enumeracion, explotacion y privilege escalation." />
+  <meta property="og:url" content="https://nexusfireman.github.io/ctf-detail.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CTF Writeup | NexusFireMan" />
+  <meta name="twitter:description" content="Writeup tecnico con metadata, metodologia y contenido Markdown estructurado." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body data-page="ctf-detail">
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -22,10 +31,10 @@
         <p class="brand-subtitle">CTF Detail</p>
       </div>
     </div>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul class="menu">
         <li><a href="index.html">Home</a></li>
-        <li><a href="ctf.html">CTFs</a></li>
+        <li><a href="ctf.html" aria-current="page">CTFs</a></li>
         <li><a href="exploits.html">Exploits</a></li>
         <li><a href="https://nexusfireman.github.io/portfolio/" target="_blank" rel="noreferrer">Portfolio</a></li>
       </ul>
@@ -33,14 +42,35 @@
   </header>
 
   <main>
+    <section class="page-hero page-hero-compact">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="ctf.html">CTFs</a>
+        <span>/</span>
+        <span aria-current="page">Writeup</span>
+      </nav>
+      <p class="hero-kicker">Writeup detail</p>
+      <h2>CTF Writeup</h2>
+      <p class="page-lead">Detalle tecnico con metadata clara, badges visibles y lectura pensada para equipos tecnicos.</p>
+    </section>
+
     <section class="content-section">
-      <a class="inline-link" href="ctf.html">← Volver al listado</a>
-      <article id="ctf-detail" class="detail-card"></article>
+      <article id="ctf-detail" class="detail-card detail-shell"></article>
     </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> NexusFireMan - Writeup.</p>
+  <footer class="site-footer">
+    <div>
+      <p class="footer-brand">NexusFireMan / CTF Detail</p>
+      <p class="footer-copy">Documentacion ofensiva y writeups tecnicos listos para revisar.</p>
+    </div>
+    <div class="footer-links">
+      <a class="inline-link" href="https://github.com/NexusFireMan" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="inline-link" href="https://www.linkedin.com/in/javierdurangarcia" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="inline-link" href="mailto:nexusfireman@proton.me">Contacto</a>
+    </div>
+    <p class="footer-meta">© <span id="year"></span> NexusFireMan</p>
   </footer>
 
   <script src="assets/js/ctf-detail.js" type="module"></script>

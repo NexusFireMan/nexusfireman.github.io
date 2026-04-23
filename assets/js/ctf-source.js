@@ -1,3 +1,14 @@
+import {
+  extractYear,
+  findCuratedEntry,
+  loadContentData,
+  mergeEntryData,
+  normalizeDate,
+  normalizeLocalCtfEntry,
+  sortByDateDesc,
+  toArray
+} from "./content-utils.js";
+
 const OWNER = "NexusFireMan";
 const REPO = "CTF";
 const BRANCH = "main";
@@ -171,39 +182,19 @@ const entriesFromTree = (tree) => tree
     sha: entry.sha || ""
   }));
 
-const extractYear = (dateValue) => {
-  if (!dateValue) return "N/A";
-  const match = String(dateValue).match(/\b(19|20)\d{2}\b/);
-  return match ? match[0] : "N/A";
-};
-
-const dateToTimestamp = (value) => {
-  if (!value) return 0;
-  const parsed = Date.parse(value);
-  if (!Number.isNaN(parsed)) return parsed;
-
-  const yearMatch = String(value).match(/\b(19|20)\d{2}\b/);
-  if (!yearMatch) return 0;
-  return Date.parse(`${yearMatch[0]}-01-01`) || 0;
-};
-
-const dateToSortKey = (value) => {
-  if (!value) return "0000-00-00";
-  const match = String(value).match(/\b\d{4}-\d{2}-\d{2}\b/);
-  if (match) return match[0];
-  const parsed = dateToTimestamp(value);
-  if (!parsed) return "0000-00-00";
-  return new Date(parsed).toISOString().slice(0, 10);
-};
-
 const getEntryMetaFromMarkdown = (markdown, fallbackPlatform) => {
   const { meta } = parseFrontMatter(markdown);
-  const rawDate = pickMeta(meta, "fecha", "date");
+  const rawDate = normalizeDate(pickMeta(meta, "fecha", "date"));
   return {
     platform: pickMeta(meta, "plataforma", "platform") || fallbackPlatform,
     difficulty: pickMeta(meta, "dificultad", "difficulty") || "N/A",
-    year: extractYear(rawDate),
-    date: rawDate || ""
+    year: extractYear(rawDate) || "N/A",
+    date: rawDate || "",
+    status: pickMeta(meta, "estado", "status"),
+    os: pickMeta(meta, "so", "os"),
+    vector: pickMeta(meta, "vectorinicial", "vector", "initialvector"),
+    tags: toArray(pickMeta(meta, "tecnicas", "techniques")),
+    summary: ""
   };
 };
 
@@ -234,12 +225,18 @@ const enrichEntriesWithMeta = async (entries) => {
   }));
 
   saveMetaCache(metaCache);
-  return enriched.sort((a, b) => {
-    const keyA = dateToSortKey(a.date);
-    const keyB = dateToSortKey(b.date);
-    if (keyA !== keyB) return keyB.localeCompare(keyA);
-    return a.title.localeCompare(b.title, "es");
-  });
+
+  try {
+    const content = await loadContentData();
+    const curated = content.ctf || [];
+    const merged = enriched.map((entry) => {
+      const curatedEntry = findCuratedEntry(curated, entry, normalizeLocalCtfEntry);
+      return mergeEntryData(entry, curatedEntry);
+    });
+    return sortByDateDesc(merged);
+  } catch {
+    return sortByDateDesc(enriched);
+  }
 };
 
 const getLocalFallbackEntries = async () => {
@@ -248,15 +245,10 @@ const getLocalFallbackEntries = async () => {
 
   const data = await response.json();
   return (data.ctf || []).map((item) => ({
+    ...normalizeLocalCtfEntry(item),
     id: encodeId(item.path || item.id || item.title),
     path: item.path || item.id || item.title,
-    platform: item.platform || "Unknown",
-    title: item.title || "Writeup",
-    description: item.description || "Writeup local.",
-    difficulty: item.difficulty || "N/A",
-    year: item.year || "N/A",
-    tag: item.tag || "Writeup",
-    githubUrl: item.url || ""
+    githubUrl: item.github_url || item.url || ""
   }));
 };
 
@@ -292,7 +284,7 @@ export const fetchCtfMarkdownById = async (id) => {
     html = `<pre>${escapeHtml(content)}</pre>`;
   }
 
-  return {
+  const base = {
     path,
     markdown,
     html,
@@ -304,6 +296,18 @@ export const fetchCtfMarkdownById = async (id) => {
     os: pickMeta(meta, "so", "os"),
     difficulty: pickMeta(meta, "dificultad", "difficulty"),
     vector: pickMeta(meta, "vectorinicial", "vector", "initialvector"),
-    datetime: pickMeta(meta, "fecha", "date")
+    datetime: normalizeDate(pickMeta(meta, "fecha", "date")),
+    date: normalizeDate(pickMeta(meta, "fecha", "date")),
+    year: extractYear(pickMeta(meta, "fecha", "date")) || "N/A",
+    tags: [],
+    techniques: []
   };
+
+  try {
+    const content = await loadContentData();
+    const curatedEntry = findCuratedEntry(content.ctf || [], base, normalizeLocalCtfEntry);
+    return mergeEntryData(base, curatedEntry);
+  } catch {
+    return base;
+  }
 };
