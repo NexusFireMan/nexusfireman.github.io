@@ -91,6 +91,31 @@ const renderMarkdownWithGithub = async (markdown) => {
   return response.text();
 };
 
+// La API de GitHub Markdown no reescribe las rutas de imagen/enlace
+// relativas: quedan relativas a la pagina donde se inyecta el HTML, no al
+// repositorio. Las volvemos absolutas contra raw.githubusercontent.com,
+// resueltas desde el directorio del propio fichero .md.
+const isRelativeUrl = (url) => Boolean(url) && !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(url);
+
+const resolveRelativeAssets = (html, filePath) => {
+  const dir = filePath.includes("/") ? filePath.slice(0, filePath.lastIndexOf("/")) : "";
+  const baseUrl = `${RAW_BASE}/${dir ? `${encodePath(dir)}/` : ""}`;
+
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  doc.querySelectorAll("img[src]").forEach((img) => {
+    const src = img.getAttribute("src");
+    if (isRelativeUrl(src)) img.setAttribute("src", new URL(src, baseUrl).toString());
+  });
+
+  doc.querySelectorAll("a[href]").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (isRelativeUrl(href)) a.setAttribute("href", new URL(href, baseUrl).toString());
+  });
+
+  return doc.body.innerHTML;
+};
+
 const buildEntry = (path) => {
   const parts = path.split("/");
   const platform = parts[0] || "Unknown";
@@ -280,7 +305,7 @@ export const fetchCtfMarkdownById = async (id) => {
 
   let html;
   try {
-    html = await renderMarkdownWithGithub(content);
+    html = resolveRelativeAssets(await renderMarkdownWithGithub(content), path);
   } catch {
     html = `<pre>${escapeHtml(content)}</pre>`;
   }
