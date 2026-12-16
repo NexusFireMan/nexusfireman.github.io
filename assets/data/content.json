@@ -45,7 +45,7 @@
       "difficulty": "Principiante",
       "date": "2026-03-05",
       "year": "2026",
-      "status": "En Curso",
+      "status": "Completado",
       "featured": true,
       "summary": "Enumeracion web y abuso de credenciales para progresar desde WordPress hasta privilegios elevados en Linux.",
       "description": "Writeup ofensivo centrado en discovery, webshell hunting, brute force y privilege escalation via sudo find.",

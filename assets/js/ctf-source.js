@@ -176,6 +176,7 @@ const getTree = async () => {
 const entriesFromTree = (tree) => tree
   .filter((entry) => entry.type === "blob")
   .filter((entry) => /\.md$/i.test(entry.path) && entry.path.includes("/"))
+  .filter((entry) => !/\/README\.md$/i.test(entry.path))
   .sort((a, b) => a.path.localeCompare(b.path, "es"))
   .map((entry) => ({
     ...buildEntry(entry.path),
